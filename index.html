@@ -112,9 +112,25 @@
         }
 
         .authorized {
-            color: #27ae60;
+            color: #1a7a40;
             font-weight: 600;
             text-align: center;
+        }
+
+        tr.row-authorized {
+            background-color: #d4edda;
+        }
+
+        tr.row-authorized:hover {
+            background-color: #c3e6cb;
+        }
+
+        tr.row-not-authorized {
+            background-color: #f8d7da;
+        }
+
+        tr.row-not-authorized:hover {
+            background-color: #f1b0b7;
         }
 
         .no-results {
@@ -285,10 +301,11 @@ const tasksData = [
                 
                 // Add task row
                 const taskRow = document.createElement('tr');
-                const authorizedCell = item.authorized ? 
-                    `<td class="authorized">${item.authorized}</td>` : 
+                taskRow.className = item.authorized ? 'row-authorized' : 'row-not-authorized';
+                const authorizedCell = item.authorized ?
+                    `<td class="authorized">${item.authorized}</td>` :
                     `<td></td>`;
-                
+
                 taskRow.innerHTML = `
                     <td class="task-name">${item.task}</td>
                     ${authorizedCell}
